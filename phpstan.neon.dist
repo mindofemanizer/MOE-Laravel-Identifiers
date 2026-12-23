@@ -1,0 +1,19 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 5
+    paths:
+        - src
+    databaseMigrationsPath:
+        - database/migrations
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # Library traits are consumed by host-app models (used externally, not here).
+        - identifier: trait.unused
+        # Defensive null handling kept on purpose; Larastan over-narrows nullability
+        # from framework stubs (Request::user(), unloaded relations, ...).
+        - identifier: nullsafe.neverNull
+        - identifier: nullCoalesce.offset
+        # Larastan cannot resolve some closure callback types (e.g. Collection::map()).
+        - identifier: argument.unresolvableType
