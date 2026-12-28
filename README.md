@@ -9,7 +9,7 @@ Package Laravel untuk **dua kebutuhan identifier** yang sering berulang di setia
 
 ## Requirements
 
-- PHP `^8.2`
+- PHP `^8.3`
 - Laravel `^11 | ^12 | ^13`
 
 ## Instalasi
@@ -29,7 +29,7 @@ Tambahkan repository VCS ke `composer.json` project yang memakai package:
 Lalu require versi rilis:
 
 ```bash
-composer require moe/laravel-identifiers:dev-main
+composer require moe/laravel-identifiers:^1.0
 ```
 
 Karena repo privat, Composer butuh GitHub Personal Access Token (scope `repo`).
@@ -50,7 +50,7 @@ Kloning package sejajar dengan project, lalu pakai path repository:
 ```
 
 ```bash
-composer require moe/laravel-identifiers:dev-main
+composer require moe/laravel-identifiers:^1.0
 ```
 
 Composer akan membuat junction/symlink ke folder lokal, sehingga setiap
